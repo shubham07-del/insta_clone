@@ -1,0 +1,65 @@
+import React from 'react'
+
+const Post = ({user, post}) => {
+  return (
+    <div className="post flex flex-col gap-2">
+        
+            <div className="top flex items-center gap-3">
+              <div className="grad w-13 h-13 rounded-full flex items-center justify-center">
+                <img
+                  className="w-12 h-12 object-cover rounded-full"
+                  src={user.profileImage}
+                  alt=""
+                />
+              </div>
+              <p>{user.username}</p>
+            </div>
+
+            {/* image */}
+            <div className="lg:w-100 w-85 h-140 rounded-xl overflow-hidden">
+              <img
+                className="w-full h-full object-cover"
+                src={post.img_url}
+                alt=""
+              />
+            </div>
+            {/* Bottom */}
+            <div className="bottom">
+              <div className="icons flex gap-2 items-center pb-3">
+                <button className="w-6 cursor-pointer">
+                  <svg
+                    className={post.isLiked?"like":""}
+                    style={{ color: post.isLiked ? 'rgb(229, 24, 58)' : 'inherit' }}
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M16.5 3C19.5376 3 22 5.5 22 9C22 16 14.5 20 12 21.5C9.5 20 2 16 2 9C2 5.5 4.5 3 7.5 3C9.35997 3 11 4 12 5C13 4 14.64 3 16.5 3Z"></path>
+                  </svg>
+                </button>
+                <button className="w-6 cursor-pointer">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M13 14H11C7.54202 14 4.53953 15.9502 3.03239 18.8107C3.01093 18.5433 3 18.2729 3 18C3 12.4772 7.47715 8 13 8V2.5L23.5 11L13 19.5V14ZM11 12H15V15.3078L20.3214 11L15 6.69224V10H13C10.5795 10 8.41011 11.0749 6.94312 12.7735C8.20873 12.2714 9.58041 12 11 12Z"></path>
+                  </svg>
+                </button>
+                <button className="w-6 cursor-pointer">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M5 2H19C19.5523 2 20 2.44772 20 3V22.1433C20 22.4194 19.7761 22.6434 19.5 22.6434C19.4061 22.6434 19.314 22.6168 19.2344 22.5669L12 18.0313L4.76559 22.5669C4.53163 22.7136 4.22306 22.6429 4.07637 22.4089C4.02647 22.3293 4 22.2373 4 22.1433V3C4 2.44772 4.44772 2 5 2ZM18 4H6V19.4324L12 15.6707L18 19.4324V4Z"></path>
+                  </svg>
+                </button>
+              </div>
+              <p>{post.caption}</p>
+            </div>
+          </div>
+  )
+}
+
+export default Post
